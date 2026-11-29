@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/luna_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:text="@string/title_settings"
+            android:textColor="@color/luna_text"
+            android:textSize="22sp"
+            android:textStyle="bold"/>
+
+        <RadioGroup
+            android:id="@+id/themeGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/radioSystem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/luna_primary"
+                android:text="@string/theme_system"
+                android:textColor="@color/luna_text"/>
+
+            <RadioButton
+                android:id="@+id/radioLight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/luna_primary"
+                android:text="@string/theme_light"
+                android:textColor="@color/luna_text"/>
+
+            <RadioButton
+                android:id="@+id/radioDark"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/luna_primary"
+                android:text="@string/theme_dark"
+                android:textColor="@color/luna_text"/>
+
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btnChangeWallpaper"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_pill_button"
+            android:text="@string/btn_change_wallpaper"
+            android:textColor="@android:color/white"/>
+
+        <Button
+            android:id="@+id/btnSetDefaultLauncher"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_pill_button"
+            android:text="@string/btn_set_default_launcher"
+            android:textColor="@android:color/white"/>
+
+        <Button
+            android:id="@+id/btnResetLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_search_field"
+            android:text="@string/btn_reset_layout"
+            android:textColor="@color/luna_text"/>
+
+    </LinearLayout>
+</ScrollView>

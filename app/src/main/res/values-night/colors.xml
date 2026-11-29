@@ -1,0 +1,10 @@
+<resources>
+    <color name="luna_bg">#FF0B0716</color>
+    <color name="luna_surface">#FF1A1030</color>
+    <color name="luna_primary">#FF9D6BFF</color>
+    <color name="luna_primary_variant">#FF6A3DE8</color>
+    <color name="luna_glow">#FFD9B8FF</color>
+    <color name="luna_text">#FFF3EEFF</color>
+    <color name="luna_text_secondary">#FFBFA9E8</color>
+    <color name="luna_outline">#33FFFFFF</color>
+</resources>

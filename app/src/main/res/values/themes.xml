@@ -1,0 +1,21 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.LunaOSLauncher" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/luna_primary</item>
+        <item name="colorPrimaryVariant">@color/luna_primary_variant</item>
+        <item name="colorOnPrimary">@color/luna_text</item>
+        <item name="android:windowBackground">@color/luna_bg</item>
+        <item name="android:statusBarColor">@color/luna_bg</item>
+        <item name="android:navigationBarColor">@color/luna_bg</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">true</item>
+    </style>
+
+    <style name="Theme.LunaOSLauncher.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.LunaOSLauncher.Folder" parent="Theme.LunaOSLauncher.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
+</resources>
