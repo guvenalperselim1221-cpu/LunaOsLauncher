@@ -18,10 +18,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install SDK platform 35 + build-tools
+      # GitHub's ubuntu-latest runners already ship an Android SDK at
+      # $ANDROID_SDK_ROOT with sdkmanager on PATH. We used to additionally
+      # run android-actions/setup-android@v3 here, but that action tries to
+      # install the legacy "tools" package, which Google removed from the
+      # SDK repository years ago — that call fails and kills the whole step.
+      # The preinstalled SDK is enough on its own; we just need to accept
+      # licenses and pull down platform 35 / build-tools 35.0.0 if missing.
+      - name: Accept Android SDK licenses & install platform 35
         run: |
           yes | sdkmanager --licenses || true
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
