@@ -9,6 +9,9 @@
         <item name="android:windowLightStatusBar" tools:targetApi="23">true</item>
     </style>
 
+    <!-- Compatibility alias for resources that refer to the unqualified app theme. -->
+    <style name="Theme" parent="Theme.LunaOSLauncher" />
+
     <style name="Theme.LunaOSLauncher.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
