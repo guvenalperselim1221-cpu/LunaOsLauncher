@@ -18,17 +18,27 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # GitHub's ubuntu-latest runners already ship an Android SDK at
-      # $ANDROID_SDK_ROOT with sdkmanager on PATH. We used to additionally
-      # run android-actions/setup-android@v3 here, but that action tries to
+      # GitHub's ubuntu-latest runners already ship an Android SDK on disk
+      # (confirmed at /usr/local/lib/android/sdk), but sdkmanager isn't on
+      # PATH by default and its folder name is a specific version number,
+      # not a stable "latest" alias — so we locate the binary instead of
+      # hardcoding a version or assuming PATH. We used to additionally run
+      # android-actions/setup-android@v3 here, but that action tries to
       # install the legacy "tools" package, which Google removed from the
-      # SDK repository years ago — that call fails and kills the whole step.
-      # The preinstalled SDK is enough on its own; we just need to accept
-      # licenses and pull down platform 35 / build-tools 35.0.0 if missing.
+      # SDK repository years ago, so that call failed and killed the step.
       - name: Accept Android SDK licenses & install platform 35
         run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          SDK_ROOT="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          SDKMANAGER=$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | sort -V | tail -1)
+          echo "Using sdkmanager at: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
+          # Export for every later step, Gradle's Android plugin included —
+          # it needs ANDROID_SDK_ROOT/ANDROID_HOME set since there's no
+          # local.properties committed (that file is machine-specific).
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
 
       - name: Cache Gradle
         uses: actions/cache@v4
