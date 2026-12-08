@@ -13,6 +13,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
@@ -51,6 +52,7 @@ public final class MainActivity extends AppCompatActivity implements HomeAdapter
         super.onCreate(savedInstanceState);
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        os.luna.launcher.util.EdgeToEdge.apply(this, binding.getRoot());
 
         repository = new AppRepository(this);
         prefs = new PrefsManager(this);
@@ -86,7 +88,13 @@ public final class MainActivity extends AppCompatActivity implements HomeAdapter
         filter.addAction(Intent.ACTION_PACKAGE_ADDED);
         filter.addAction(Intent.ACTION_PACKAGE_REMOVED);
         filter.addDataScheme("package");
-        registerReceiver(packageChangeReceiver, filter);
+        // Plain registerReceiver(receiver, filter) throws SecurityException at
+        // runtime on API 33+ once targetSdk is 33 or higher (ours is 35) — an
+        // export flag became mandatory. PACKAGE_ADDED/REMOVED are protected
+        // system broadcasts only the OS can send, so NOT_EXPORTED is correct:
+        // no other app needs to be able to trigger this receiver directly.
+        ContextCompat.registerReceiver(
+                this, packageChangeReceiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED);
     }
 
     @Override
