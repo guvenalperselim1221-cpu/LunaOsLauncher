@@ -4,6 +4,10 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.widget.Toast;
 
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 
 import os.luna.launcher.adapter.FolderAdapter;
@@ -31,6 +35,18 @@ public final class FolderActivity extends Activity {
         super.onCreate(savedInstanceState);
         binding = ActivityFolderBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        // Bottom-anchored card: draw edge-to-edge but only grow the bottom
+        // padding (by the nav bar inset, added to the 20dp already set in
+        // XML) so Save/Delete clear a gesture or 3-button nav bar. Left/top/
+        // right stay exactly as designed.
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        int basePadding = binding.getRoot().getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(v.getPaddingLeft(), v.getPaddingTop(), v.getPaddingRight(), basePadding + bars.bottom);
+            return insets;
+        });
 
         prefs = new PrefsManager(this);
         AppRepository repository = new AppRepository(this);

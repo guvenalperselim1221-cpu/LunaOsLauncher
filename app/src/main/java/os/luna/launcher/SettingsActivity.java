@@ -22,6 +22,7 @@ public final class SettingsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivitySettingsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        os.luna.launcher.util.EdgeToEdge.apply(this, binding.getRoot());
 
         prefs = new PrefsManager(this);
 
